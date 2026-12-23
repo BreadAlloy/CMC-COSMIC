@@ -239,6 +239,11 @@ int main(int argc, char *argv[])
 	t_init = MPI_Wtime() - tmpTimeStart_init;
 	tmpTimeStart_full = MPI_Wtime();
 
+	printf("seed = %ld\n", NEW_IDUM);
+	gsl_rng_set(rng, NEW_IDUM);
+	//probably memory leaks on this
+	set_rng_states();
+
 	/*******          Starting evolution               ************/
 	/******* This is the main loop in the program *****************/
 	while (CheckStop() == 0) 
@@ -269,7 +274,7 @@ int main(int argc, char *argv[])
 
 		/* calculate timestep */
 		tmpTimeStart = timeStartSimple();
-		calc_timestep(rng);
+		calc_timestep(rng); // KK : does not use rng
 		timeEndSimple(tmpTimeStart, &t_timestep);
 
 		/* If we're using a tidal tensor, advance to the new orbit of 
@@ -287,12 +292,12 @@ int main(int argc, char *argv[])
 		 * Using sr[], sv[], get NEW E, J for all stars */
 		tmpTimeStart = timeStartSimple();
 		if (PERTURB > 0)
-			dynamics_apply(Dt, rng);
+			dynamics_apply(Dt, rng); // KK : uses rng slightly
 		timeEndSimple(tmpTimeStart, &t_dyn);
 
 		tmpTimeStart = timeStartSimple();
 		if (STELLAR_EVOLUTION > 0)
-			do_stellar_evolution(rng);
+			do_stellar_evolution(rng); // KK : does not use rng 
 		timeEndSimple(tmpTimeStart, &t_se);
 
 		tmpTimeStart = timeStartSimple();
