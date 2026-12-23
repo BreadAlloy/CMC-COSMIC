@@ -113,6 +113,12 @@ int main(int argc, char *argv[])
 	/* parse input parameter file, and read input data */
 	parser(argc, argv, rng);
 
+	// hack
+	BSE_IDUM = NEW_IDUM;
+	IDUM = NEW_IDUM; 
+	gsl_rng_set(rng, NEW_IDUM);
+	// hack
+
 	/* MPI: These variables are used for storing data partitioning related information in the parallel version. These arrays store the start and end indices in the global array that each processor is responsible for processing. In the serial version, these are used to mimic the parallel version to obtain comparable results. */
 	Start = (int *) calloc(procs, sizeof(int));
 	End = (int *) calloc(procs, sizeof(int));
@@ -238,11 +244,6 @@ int main(int argc, char *argv[])
 
 	t_init = MPI_Wtime() - tmpTimeStart_init;
 	tmpTimeStart_full = MPI_Wtime();
-
-	printf("seed = %ld\n", NEW_IDUM);
-	gsl_rng_set(rng, NEW_IDUM);
-	//probably memory leaks on this
-	set_rng_states();
 
 	/*******          Starting evolution               ************/
 	/******* This is the main loop in the program *****************/
