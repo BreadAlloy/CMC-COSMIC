@@ -65,7 +65,7 @@ fb_ret_t binbin(double *t, long k, long kp, double W, double bmax, fb_hier_t *hi
 	input.tstop = 1.0e7;
 	input.Dflag = 0;
 	input.dt = 0.0;
-	input.tcpustop = 60.0;
+	input.tcpustop = 0.0;
 	input.absacc = 1.0e-9;
 	input.relacc = 1.0e-9;
 	input.ncount = 500;
